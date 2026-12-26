@@ -6,7 +6,7 @@ import cookieParser from 'cookie-parser'
 import {logger} from './config'
 import {db} from './db'
 import {auth,identify} from './auth'
-import {name,owned,plan,profile,project,queue,reject} from './plans'
+import {name as titleSchema,owned,plan,profile,project,queue,reject} from './plans'
 import {snapshot,runs,includeRun,analyze} from './read'
 import {catalog,browsers,engines,finished} from '../shared/catalog'
 import {download} from '../reports/generate'
@@ -35,7 +35,7 @@ api.post('/logout',async(_,res)=>{
  res.clearCookie('lab_session');res.json({ok:true})
 })
 api.put('/settings',async(req,res)=>{
- const {name:display,...settings}=z.strictObject({name,theme:z.enum(['dark','light']),notify:z.boolean(),saveEvidence:z.boolean(),format:z.enum(['pdf','json','xlsx','csv']),engine:z.enum(engines),browser:z.enum(browsers)}).parse(req.body)
+ const {name:display,...settings}=z.strictObject({name:titleSchema,theme:z.enum(['dark','light']),notify:z.boolean(),saveEvidence:z.boolean(),format:z.enum(['pdf','json','xlsx','csv']),engine:z.enum(engines),browser:z.enum(browsers)}).parse(req.body)
  await db.user.update({where:{id:res.locals.uid},data:{name:display,preferences:{upsert:{create:{settings},update:{settings}}}}})
  res.json(settings)
 })
@@ -58,13 +58,13 @@ api.delete('/projects/:id',async(req,res)=>{
  res.json(await db.project.delete({where:{id:p.id}}))
 })
 api.post('/workflows',async(req,res)=>{
- const {name,options}=z.object({name,options:plan}).parse(req.body)
+ const {name,options}=z.object({name:titleSchema,options:plan}).parse(req.body)
  await owned(res.locals.uid,options.projectId)
  res.status(201).json(await db.workflow.create({data:{projectId:options.projectId,name,options,workflowSteps:{create:options.ids.map((i,position)=>({scenarioId:i+1,position}))}}}))
 })
 api.delete('/workflows/:id',async(req,res)=>res.json(await db.workflow.deleteMany({where:{project:{userId:res.locals.uid},id:id(req)}})))
 api.put('/profiles',async(req,res)=>{
- const {name,options}=z.object({name,options:profile}).parse(req.body)
+ const {name,options}=z.object({name:titleSchema,options:profile}).parse(req.body)
  const userId=res.locals.uid
  res.json(await db.simulationProfile.upsert({where:{userId_name:{userId,name}},create:{userId,name,options},update:{options}}))
 })
