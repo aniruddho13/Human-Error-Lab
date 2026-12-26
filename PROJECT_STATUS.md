@@ -31,7 +31,7 @@
 
 The first viewport probe read a submit button's form value and was corrected to inspect visible text. Slow browser initialization invalidated one six-run pilot and one initial matrix case. The pilot remains visible in the dashboard. The readiness limit was increased, and a fresh matrix and study were run. During the first integration pass, Firefox could not launch in the command sandbox. This affected two dependent score and Excel assertions. The fourth failure came from an ambiguous label in a component test. Running the worker in a Firefox-capable environment and selecting the intended button resolved all four.
 
-The main comparison uses only 18 runs in a separate study project. Subsequent regression checks exercised four additional planted faults and two corrected browser cases. The seeded researcher's dashboard therefore has 30 executions across three sessions of work, including the six pilot runs. Seed data alone does not create these results. The linked report describes the 18-run project.
+The main comparison uses only 18 runs in a separate study project. Subsequent regression checks exercised four additional planted faults and two corrected browser cases. The seeded researcher's dashboard therefore has 30 executions, with 19 passed, 10 failed and one inconclusive. The dashboard score is 65.5%. Seed data alone does not create these results. The linked report describes the 18-run project.
 
 ## Remaining platform checks
 

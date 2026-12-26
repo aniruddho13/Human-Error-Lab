@@ -32,3 +32,9 @@ Run `npm run matrix -- Selenium Chromium` or `npm run matrix -- Playwright Firef
 The first viewport probe read an HTML button’s form value. The driver now reads the label. A cold browser readiness timeout invalidated a pilot and one initial matrix case. The corrected timeout was used for the full rerun. The first Vitest pass had four failures, three caused by Firefox process startup and one by an ambiguous component selector. With a Firefox-capable runtime and a role-specific selector, the suite passed all 22 checks. No outcome assertion was removed.
 
 For manual review, compare the same three-action sequence from the README in both modes. Open the screenshot from each failed step, check its expected value, export the study, then compare the execution IDs and durations with MySQL. Verify a user from another session cannot fetch the screenshot. Test portrait layouts, long scenario names and navigation with the keyboard.
+
+## Supplemental analysis check
+
+After the study, a separate project ran four intentionally failing actions (2, 10, 12 and 27) with Playwright Chromium. Each reproduced twice. Corrected checks of action 12 in Playwright Firefox and action 1 in Selenium Chromium passed. This brought the workspace to ten findings covering eight distinct signatures. The analysis API returned four experimental clusters. The study-only request, with six findings, correctly reported insufficient data for clustering. These checks were excluded from the 18-run comparison.
+
+The Windows environment file generator was tested with CRLF lines and a second invocation preserved the generated values. Both Dockerfiles passed static build checks and Compose resolved all six services. These checks do not establish that the complete container stack runs.
