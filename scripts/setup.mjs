@@ -55,6 +55,8 @@ if (!process.env.CHROMEDRIVER_PATH) {
         "chrome",
         "--browser-path",
         path,
+        // A driver on PATH may target the system Chrome instead of Playwright's build.
+        ...(process.env.CHROME_PATH ? [] : ["--skip-driver-in-path"]),
         "--output",
         "json",
         "--avoid-stats",

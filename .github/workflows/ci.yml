@@ -16,6 +16,21 @@ jobs:
       - run: npm ci
       - run: npx playwright install-deps chromium firefox
       - run: npm run setup
+      - name: Check browser and driver versions
+        run: |
+          node --input-type=module <<'JS'
+          import "dotenv/config";
+          import { chromium } from "playwright";
+          import { execFileSync } from "node:child_process";
+          const major = (binary) => {
+            const version = execFileSync(binary, ["--version"], { encoding: "utf8" }).trim();
+            console.log(version);
+            return version.match(/\d+/)[0];
+          };
+          if (major(process.env.CHROME_PATH || chromium.executablePath()) !== major(process.env.CHROMEDRIVER_PATH)) {
+            throw new Error("Chrome and ChromeDriver major versions differ");
+          }
+          JS
       - run: npm run lint
       - run: |
           npm run dev > runtime.log 2>&1 &
@@ -25,5 +40,11 @@ jobs:
           npm test
           npm run matrix
           npm run e2e
+      - name: Report browser error types
+        if: failure()
+        run: |
+          if test -f runtime.log; then
+            jq -Rr 'fromjson? | select(.msg == "Automation infrastructure failure") | .error' runtime.log | sort | uniq -c
+          fi
       - if: always()
         run: npm run stop
