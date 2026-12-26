@@ -3,7 +3,7 @@ export const types = ['Duplicate operation','Data loss','State inconsistency','V
 export const requirements = {bengali:true, mixed:true, date:true, mobile:true}
 export type Requirements=typeof requirements
 export const samples={digits:'০১২৩৪৫৬৭৮৯',phone:'+৮৮০ ১৭০০-০০০০০০',name:'নমুনা রহমান',address:'Road 7, ধানমন্ডি।  ঢাকা',date:'২১/০২/২০২৬',english:'21/02/2026'}
-const rows:[string,string,string,number,string?,keyof Requirements?][]=[
+const rows:[string,string,string,number,string?,(keyof Requirements)?][]=[
 ['Normal checkout','Confirm one fake payment','1 order',0],
 ['Accidental double-click','Double-click Confirm payment','1 order',0,'duplicate-order'],
 ['Repeated submission','Press Send feedback three times','1 response',0,'repeated-feedback'],

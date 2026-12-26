@@ -5,3 +5,6 @@
 - [ ] 9–12. Analysis, interface, monitoring and reports
 - [ ] 13–16. Deployment, tests, comparative experiments and visual review
 - [ ] 17–19. Documentation, publication check and running services
+## Runtime progress
+
+Dependencies installed. MySQL 8.4 migrated and seeded. DemoMart is listening on 3001. Browser verification underway.

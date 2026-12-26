@@ -3,7 +3,7 @@ export type Plan={ids:number[],strategy:typeof strategies[number],budget:number,
 // These actions consume the same cart or change the shopper's session.
 const payments=[0,1,25,30]
 export function compatible(ids:number[]){
-return new Set(ids).size===ids.length && ids.filter(i=>payments.includes(i)).length<=1 && !ids.slice(0,-1).includes(26) && !(ids.includes(0)&&ids.length>1) && !(ids.includes(9)&&ids.includes(24))
+return new Set(ids).size===ids.length && ids.filter(i=>payments.includes(i)).length<=1 && !ids.slice(0,-1).includes(26) && !(ids.includes(0)&&ids.length>1) && !(ids.includes(9)&&(ids.includes(24)||ids.includes(10)))
 }
 export function generate(p:Plan){
 const {ids,strategy,budget}=p
