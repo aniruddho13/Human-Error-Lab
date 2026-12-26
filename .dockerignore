@@ -1,0 +1,11 @@
+.git
+**/node_modules
+**/dist
+.env*
+.private
+.venv
+reports/output
+documentation/screenshots
+**/__pycache__
+*.log
+scratch
