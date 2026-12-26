@@ -1,19 +1,40 @@
-# HumanErrorLab delivery log
-- [x] 1. Inspected empty workspace and initialized main. GitHub CLI returned HTTP 401. Cloud reserves port 8000.
-- [ ] 2–4. Dependencies, database, authenticated API
-- [ ] 5–8. DemoMart, adapters, catalog and research algorithms
-- [ ] 9–12. Analysis, interface, monitoring and reports
-- [ ] 13–16. Deployment, tests, comparative experiments and visual review
-- [ ] 17–19. Documentation, publication check and running services
-## Runtime progress
+# HumanErrorLab project status
 
-Dependencies installed. MySQL 8.4 migrated and seeded. DemoMart is listening on 3001. Browser verification underway.
+## Completed work
 
-## API and analysis
-Authentication, owner-scoped project and execution endpoints, Socket.IO, export handlers and FastAPI analysis implemented. First benchmark attempt was excluded after an infrastructure timeout. A new cohort is running. Both adapters performed a real double-click. Full matrix and browser validation remain.
+- [x] 1–2. Inspected the workspace, initialized Git on main, installed locked dependencies and established service boundaries.
+- [x] 3–4. Started MySQL 8.4, applied the Prisma migration, seeded the researcher, project and scenario catalog, and implemented authenticated, owner-scoped routes.
+- [x] 5–8. Built DemoMart in two modes and verified the shared automation interface, 30 mistakes, baseline, combination generator and bounded failure reduction.
+- [x] 9–12. Connected the analysis service, React pages, real-time event feed, screenshot storage, defect management and four export formats.
+- [x] 13–16. Added local and Compose startup, tests, the three-arm study and responsive browser checks. Docker verification covered MySQL and Compose configuration. See the remaining platform checks below.
+- [x] 17. Added the academic documentation, OpenAPI reference, diagrams, measured results and selected synthetic application screenshots.
+- [ ] 18. GitHub publication awaits an authenticated account. GitHub CLI returned HTTP 401. No remote changes were made.
+- [x] 19. Restored the lab after a Cloud restart, checked the service endpoints and registered the owner-only frontend preview for wake.
 
-## Study and browser matrix
-Completed the fresh 18-run study with 0, 2 and 4 distinct findings. All 12 verifications matched. The Chromium scenario matrix passed 62/62 after increasing readiness timeouts. Selenium exercised six workflows. The interface is ready for compilation and visual review.
+## Verification record
 
-## Verification round 1
-The app rendered at desktop and mobile widths. Vitest reported 18 passes and 4 failures. Firefox could not start its child processes inside the shell sandbox, affecting two dependent analytics and report assertions. A separate Firefox check outside that sandbox opened DemoMart successfully. The frontend test selector also matched a hidden preference label and now targets the intended button.
+| Check | Observed result |
+|---|---|
+| MySQL | MySQL 8.4.13 in Docker with a named volume and separate demomart credentials. Migration and repeatable seed succeeded |
+| Lint and build | ESLint and TypeScript passed. Vite built both production applications. Vite reported a non-blocking frontend chunk-size warning |
+| Vitest | 22 passed, 0 failed across three suites, including API, database, Socket.IO, component, algorithm, reporter and browser checks |
+| Chromium workflow matrix | 62 passed, 0 failed. All 31 corrected cases met their oracle. The defective store produced the 11 intended individual failures and 20 passing controls |
+| Selenium | Six targeted Chromium cases passed, including tab synchronization and interrupted draft recovery. A separate registered checkout passed |
+| Firefox | Playwright verified corrected Bengali input. The Cloud worker needs a runtime that permits Firefox child processes |
+| End-to-end journey | Registration, lab execution, evidence, light theme, report download, tablet and phone navigation and logout passed |
+| Visual review | Captures at 1440 and 390 pixels. Tested responsive navigation at 768 pixels. Replaced animated chart transitions for stable captures |
+| Exports | Parsed 18 JSON, CSV and Excel records. ExcelJS opened all seven sheets. The 26-page PDF contains all 18 execution sections. Rendered the overview and an evidence page for inspection |
+| Analysis | Health and all five Python operations responded. The 18-run cohort gave 66.7% reliability and gain 2. The 10 retained failure occurrences across the workspace triggered four exploratory clusters |
+| Deployment | Native API, UI, worker, DemoMart and FastAPI with MySQL in Docker. Compose configuration validated for all six services |
+
+## Data provenance and fixes
+
+The first viewport probe read a submit button's form value and was corrected to inspect visible text. Slow browser initialization invalidated one six-run pilot and one initial matrix case. The pilot remains visible in the dashboard. The readiness limit was increased, and a fresh matrix and study were run. During the first integration pass, Firefox could not launch in the command sandbox. This affected two dependent score and Excel assertions. The fourth failure came from an ambiguous label in a component test. Running the worker in a Firefox-capable environment and selecting the intended button resolved all four.
+
+The main comparison uses only 18 runs in a separate study project. Subsequent regression checks exercised four additional planted faults and two corrected browser cases. The seeded researcher's dashboard therefore has 30 executions across three sessions of work, including the six pilot runs. Seed data alone does not create these results. The linked report describes the 18-run project.
+
+## Remaining platform checks
+
+- Authenticate GitHub as aniruddho13 and inspect the target repository before creating or pushing it. Confirm the remote files, topics, description and CI run after publication. Never force-push.
+- The Windows launchers, full six-container build, hosted Actions run, native Edge and Selenium Firefox have not been verified here. Docker on this Cloud instance had about 2 GB free after the MySQL and browser setup. The checked live configuration uses native application processes.
+- The lab is intended for isolated development. Keep the shop, mail, environment file, raw exports and private evidence off public hosts. Review [limitations](documentation/LIMITATIONS.md) before interpreting the findings.

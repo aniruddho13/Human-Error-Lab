@@ -31,4 +31,3 @@ DefectOccurrence ||--o| MinimizedSequence : occurrence
 User ||--o{ Report : user
 User ||--o{ Notification : user
 ```
-
