@@ -1,0 +1,21 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: humanerrorlab
+      MYSQL_USER: lab
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?run node scripts/configure.mjs}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      DEMO_DB_PASSWORD: ${DEMO_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -ulab -p$$MYSQL_PASSWORD -e 'SELECT 1' humanerrorlab"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+volumes:
+  mysql-data:

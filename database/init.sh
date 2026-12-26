@@ -1,0 +1,7 @@
+#!/bin/bash
+set -e
+mysql -uroot -p"$MYSQL_ROOT_PASSWORD" <<SQL
+CREATE DATABASE IF NOT EXISTS demomart CHARACTER SET utf8mb4;
+CREATE USER IF NOT EXISTS 'mart'@'%' IDENTIFIED BY '$DEMO_DB_PASSWORD';
+GRANT ALL ON demomart.* TO 'mart'@'%';
+SQL
