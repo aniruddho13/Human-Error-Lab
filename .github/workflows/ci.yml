@@ -1,0 +1,28 @@
+name: Verify lab
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24, cache: npm}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: npm ci
+      - run: npx playwright install-deps chromium firefox
+      - run: npm run setup
+      - run: npm run lint
+      - run: |
+          npm run dev > runtime.log 2>&1 &
+          for port in 5000 3001 8000; do
+            curl --fail --retry 40 --retry-delay 2 --retry-connrefused http://127.0.0.1:$port/health
+          done
+          npm test
+          npm run matrix
+          npm run e2e
+      - if: always()
+        run: npm run stop

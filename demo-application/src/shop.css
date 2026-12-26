@@ -1,0 +1,103 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #f5f7fb;
+  color: #1a253d;
+  font:
+    14px system-ui,
+    "Noto Sans Bengali";
+  margin: auto;
+  max-width: 1200px;
+  padding: 16px;
+}
+header,
+form,
+article,
+strong,
+span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+header,
+strong,
+article {
+  justify-content: space-between;
+}
+strong {
+  font-size: 21px;
+  margin-right: auto;
+}
+strong svg,
+small {
+  color: #007767;
+}
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 12px;
+}
+section,
+form {
+  background: white;
+  border: 1px solid #dbe2ed;
+  padding: 18px;
+  border-radius: 14px;
+}
+aside {
+  padding: 12px;
+  color: #14695e;
+  position: sticky;
+  top: 0;
+  background: #e4faf4;
+  margin: 12px 0;
+  z-index: 2;
+  border-radius: 8px;
+}
+button,
+input,
+textarea,
+select {
+  border: 1px solid #d3dbed;
+  border-radius: 7px;
+  padding: 9px;
+  margin: 3px 3px 3px 0;
+  background: white;
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+  background: #eef4fb;
+}
+button:hover {
+  border-color: teal;
+}
+.primary {
+  background: #076f62;
+  color: #fff;
+}
+textarea,
+section input,
+output {
+  width: 100%;
+  overflow-wrap: anywhere;
+  display: block;
+}
+article {
+  border-bottom: 1px solid #eee;
+  padding: 9px 0;
+}
+p {
+  margin: 8px 0;
+}
+button[aria-disabled] {
+  opacity: 0.65;
+}
+h2,
+h3 {
+  margin: 10px 0;
+}

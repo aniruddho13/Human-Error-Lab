@@ -1,0 +1,10 @@
+# Limitations
+
+- **External validity.** DemoMart deliberately contains functional faults. The tested combinations are selected with knowledge of those faults. The results cannot be extrapolated to public websites or other software.
+- **Behavioral realism.** Personas are adjustable timing and sampling parameters. No user logs or human-subject study support population-level claims. Pasted input is reproduced by entering the resulting text. Browser clipboard permissions and real assistive devices are outside this protocol.
+- **Transport.** Delays, missing acknowledgements, offline feedback and expiry use controls in the local shop. They cannot reproduce every network or operating system failure.
+- **Reduction.** The unit of removal is a catalog action. Setup is fixed. Up to ten search candidates and two verification attempts bound work. A retained sequence can still have a shorter alternative. Signature matching checks observable behavior, not the internal cause.
+- **Scoring.** Reliability excludes nonconclusive runs. A large inconclusive count can distort interpretation. The dashboard covers the current owner’s recent records, including practice runs. Exports page through matching history. The analytical workspace reads up to 10,000 executions.
+- **Runtime.** A single worker processes the queue serially. Pause takes effect between actions. A driver call already in progress may take time to end. Screenshots are optional, and a pre-launch failure cannot yield browser evidence. The lab preview tile is a reference capture. The monitor uses images from the active run.
+- **Compatibility.** A discovered binary is a prerequisite rather than proof of a working driver. Missing binaries report unsupported. Browser startup errors produce inconclusive runs. Edge and the Selenium Firefox driver were unavailable during the recorded verification.
+- **Deployment.** This is a trusted local development system. Do not expose the shop or mail directory on the public internet. The Cloud verification used Docker for MySQL and native processes for the application. Windows, full container builds and remote CI need independent verification.

@@ -1,0 +1,330 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 Int                 @id @default(autoincrement())
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  projects           Project[]
+  simulationProfiles SimulationProfile[]
+  defectComments     DefectComment[]
+  reports            Report[]
+  notifications      Notification[]
+  email              String              @unique
+  name               String
+  password           String
+  version            Int                 @default(0)
+  resetHash          String?             @unique
+  expires            DateTime?
+  preferences        UserPreferences?
+}
+
+model UserPreferences {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId   Int  @unique
+  user     User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  settings Json
+}
+
+model Project {
+  id             Int              @id @default(autoincrement())
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  workflows      Workflow[]
+  simulationRuns SimulationRun[]
+  defects        Defect[]
+  userId         Int
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name           String
+  description    String           @db.Text
+  archived       Boolean          @default(false)
+  settings       ProjectSettings?
+
+  @@index([userId, archived, name])
+}
+
+model ProjectSettings {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  projectId    Int     @unique
+  project      Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  target       String  @default("DemoMart")
+  browser      String
+  engine       String
+  mode         String
+  requirements Json
+}
+
+model Workflow {
+  id            Int            @id @default(autoincrement())
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  workflowSteps WorkflowStep[]
+  projectId     Int
+  project       Project        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name          String
+  options       Json
+
+  @@index([projectId, name])
+}
+
+model WorkflowStep {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  workflowId Int
+  workflow   Workflow      @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  scenarioId Int
+  scenario   ErrorScenario @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  position   Int
+
+  @@unique([workflowId, position])
+}
+
+model ErrorCategory {
+  id             Int             @id @default(autoincrement())
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  errorScenarios ErrorScenario[]
+  name           String          @unique
+}
+
+model ErrorScenario {
+  id              Int              @id @default(autoincrement())
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  workflowSteps   WorkflowStep[]
+  simulationSteps SimulationStep[]
+  categoryId      Int
+  category        ErrorCategory    @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  name            String
+  details         Json
+}
+
+model SimulationProfile {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId  Int
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name    String
+  options Json
+
+  @@unique([userId, name])
+}
+
+model SimulationRun {
+  id                Int                @id @default(autoincrement())
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  simulationSteps   SimulationStep[]
+  executionLogs     ExecutionLog[]
+  defectOccurrences DefectOccurrence[]
+  failureClusters   FailureCluster[]
+  projectId         Int
+  project           Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  browser           String
+  engine            String
+  mode              String
+  status            String             @default("queued")
+  config            Json
+  control           String             @default("run")
+  started           DateTime?
+  finished          DateTime?
+  duration          Int                @default(0)
+  heartbeat         DateTime?
+
+  @@index([status, createdAt])
+  @@index([projectId, createdAt])
+}
+
+model SimulationStep {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  runId      Int
+  run        SimulationRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  scenarioId Int
+  scenario   ErrorScenario @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  position   Int
+  trial      Int
+  status     String
+  duration   Int
+  result     TestResult?
+
+  @@unique([runId, trial, position])
+}
+
+model TestResult {
+  id                Int                @id @default(autoincrement())
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  assertions        Assertion[]
+  defectOccurrences DefectOccurrence[]
+  stepId            Int                @unique
+  step              SimulationStep     @relation(fields: [stepId], references: [id], onDelete: Cascade)
+  expected          String             @db.Text
+  actual            String             @db.Text
+  classification    String?
+  signature         String?
+  screenshot        Screenshot?
+
+  @@index([signature])
+}
+
+model Assertion {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  resultId Int
+  result   TestResult @relation(fields: [resultId], references: [id], onDelete: Cascade)
+  label    String
+  passed   Boolean
+}
+
+model Screenshot {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  resultId Int        @unique
+  result   TestResult @relation(fields: [resultId], references: [id], onDelete: Cascade)
+  image    Bytes      @db.LongBlob
+}
+
+model ExecutionLog {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  runId   Int
+  run     SimulationRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  message String        @db.Text
+  level   String
+
+  @@index([runId, id])
+}
+
+model Defect {
+  id                Int                @id @default(autoincrement())
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  defectOccurrences DefectOccurrence[]
+  defectComments    DefectComment[]
+  projectId         Int
+  project           Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  signature         String
+  classification    String
+  severity          String
+  status            String             @default("Open")
+
+  @@unique([projectId, signature])
+  @@index([projectId, status])
+}
+
+model DefectOccurrence {
+  id                   Int                   @id @default(autoincrement())
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  reproductionAttempts ReproductionAttempt[]
+  defectId             Int
+  defect               Defect                @relation(fields: [defectId], references: [id], onDelete: Cascade)
+  resultId             Int
+  result               TestResult            @relation(fields: [resultId], references: [id], onDelete: Cascade)
+  runId                Int
+  run                  SimulationRun         @relation(fields: [runId], references: [id], onDelete: Cascade)
+  sequence             Json
+  minimum              MinimizedSequence?
+}
+
+model DefectComment {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  defectId Int
+  defect   Defect @relation(fields: [defectId], references: [id], onDelete: Cascade)
+  userId   Int
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  body     String @db.Text
+}
+
+model FailureCluster {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  runId     Int
+  run       SimulationRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  label     Int
+  signature String
+
+  @@unique([runId, signature])
+}
+
+model ReproductionAttempt {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  occurrenceId Int
+  occurrence   DefectOccurrence @relation(fields: [occurrenceId], references: [id], onDelete: Cascade)
+  sequence     Json
+  matched      Boolean
+  verification Boolean
+  observed     Json
+}
+
+model MinimizedSequence {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  occurrenceId Int              @unique
+  occurrence   DefectOccurrence @relation(fields: [occurrenceId], references: [id], onDelete: Cascade)
+  sequence     Json
+  removed      Json
+  reduction    Float
+  attempts     Int
+  successes    Int
+}
+
+model Report {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId  Int
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  format  String
+  filters Json
+  count   Int
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId  Int
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  message String
+  seen    Boolean @default(false)
+
+  @@index([userId, seen])
+}
