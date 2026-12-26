@@ -8,7 +8,7 @@
 - [x] 9–12. Connected the analysis service, React pages, real-time event feed, screenshot storage, defect management and four export formats.
 - [x] 13–16. Added local and Compose startup, tests, the three-arm study and responsive browser checks. Docker verification covered MySQL and Compose configuration. See the remaining platform checks below.
 - [x] 17. Added the academic documentation, OpenAPI reference, diagrams, measured results and selected synthetic application screenshots.
-- [ ] 18. GitHub publication awaits an authenticated account. GitHub CLI returned HTTP 401. No remote changes were made.
+- [x] 18. Prepared the public Git history for `aniruddho13/HumanErrorLab` on `main`. Checked tracked files and commit metadata for local secrets and private contact details.
 - [x] 19. Restored the lab after a Cloud restart, checked the service endpoints and registered the owner-only frontend preview for wake.
 
 ## Verification record
@@ -35,6 +35,6 @@ The main comparison uses only 18 runs in a separate study project. Subsequent re
 
 ## Remaining platform checks
 
-- Authenticate GitHub as aniruddho13 and inspect the target repository before creating or pushing it. Confirm the remote files, topics, description and CI run after publication. Never force-push.
+- Verify publication against the [GitHub repository](https://github.com/aniruddho13/HumanErrorLab) and check the [Verify lab workflow](https://github.com/aniruddho13/HumanErrorLab/actions/workflows/ci.yml) for hosted results. The verification record above covers local runs.
 - The Windows launchers, full six-container build, hosted Actions run, native Edge and Selenium Firefox have not been verified here. Docker on this Cloud instance had about 2 GB free after the MySQL and browser setup. The checked live configuration uses native application processes.
 - The lab is intended for isolated development. Keep the shop, mail, environment file, raw exports and private evidence off public hosts. Review [limitations](documentation/LIMITATIONS.md) before interpreting the findings.
