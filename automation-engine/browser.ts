@@ -18,7 +18,7 @@ const supported=!!binary&&existsSync(binary)&&(engine==='Playwright'||!!driver&&
 return {engine,browser,supported,reason:supported?'Available':'Missing browser or driver'}
 }))}
 export async function trial(body:object){
-const res=await fetch(target+'/mart/trial',{method:'POST',headers:{'content-type':'application/json','x-demo-key':secret('DEMO_KEY')},body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(4000)})
+const res=await fetch(target+'/mart/trial',{method:'POST',headers:{'content-type':'application/json','x-demo-key':secret('DEMO_KEY')},body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(12000)})
 if(!res.ok)throw Error('Local trial unavailable')
 return res.json() as Promise<{id:string,token:string}>
 }
@@ -26,7 +26,7 @@ export interface Driver{
  start(token:string):Promise<void>; close():Promise<void>; click(id:string,double?:boolean):Promise<void>; fill(id:string,text:string):Promise<void>; read(id:string):Promise<string>; select(value:string):Promise<void>; navigate(action:'back'|'forward'|'reload'):Promise<void>; secondary():Promise<void>; original():Promise<void>; reopen():Promise<void>; narrow():Promise<void>; screenshot():Promise<Buffer>; idle():Promise<void>
 }
 const viewport={width:1200,height:950}
-const args=['--disable-dev-shm-usage','--disable-background-networking','--no-first-run']
+const args=['--disable-gpu','--disable-dev-shm-usage','--disable-background-networking','--no-first-run']
 export const chromeOptions=()=>({executablePath:process.env.CHROME_PATH||undefined,args,headless:true})
 export class Play implements Driver{
  b?:Browser;p!:Page;first!:Page
@@ -39,7 +39,7 @@ export class Play implements Driver{
  this.first=this.p=await c.newPage()
  await this.open()
  }
- async open(){this.p.setDefaultTimeout(4500);await this.p.goto(target);await this.idle()}
+ async open(){this.p.setDefaultTimeout(30000);await this.p.goto(target);await this.idle()}
  async idle(){await this.p.waitForSelector('#ready[data-pending="0"]');if(!allowed(this.p.url()))throw Error('Invalid origin')}
  async close(){await this.b?.close();this.b=undefined}
  async click(id:string,double=false){
@@ -74,14 +74,14 @@ export class Webdriver implements Driver{
  b.forBrowser('chrome').setChromeOptions(opt).setChromeService(new chrome.ServiceBuilder(process.env.CHROMEDRIVER_PATH))
  }
  this.d=await b.build()
- await this.d.manage().setTimeouts({pageLoad:7500,script:4000})
+ await this.d.manage().setTimeouts({pageLoad:20000,script:4000})
  this.first=await this.d.getWindowHandle()
  await this.d.get(target+'/health')
  await this.d.manage().addCookie({name:'shopper',value:token,path:'/',httpOnly:true})
  await this.open()
  }
  async open(){await this.d.get(target);await this.idle()}
- async idle(){await this.d.wait(until.elementLocated(By.css('#ready[data-pending="0"]')),5000);if(!allowed(await this.d.getCurrentUrl()))throw Error('Invalid origin')}
+ async idle(){await this.d.wait(until.elementLocated(By.css('#ready[data-pending="0"]')),30000);if(!allowed(await this.d.getCurrentUrl()))throw Error('Invalid origin')}
  async close(){if(this.d)await this.d.quit()}
  el(id:string){return this.d.findElement(By.id(id))}
  async click(id:string,double=false){const el=await this.el(id);if(double)await this.d.actions().doubleClick(el).perform();else await el.click()}

@@ -8,3 +8,6 @@
 ## Runtime progress
 
 Dependencies installed. MySQL 8.4 migrated and seeded. DemoMart is listening on 3001. Browser verification underway.
+
+## API and analysis
+Authentication, owner-scoped project and execution endpoints, Socket.IO, export handlers and FastAPI analysis implemented. First benchmark attempt was excluded after an infrastructure timeout. A new cohort is running. Both adapters performed a real double-click. Full matrix and browser validation remain.

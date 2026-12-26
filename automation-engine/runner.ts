@@ -82,7 +82,7 @@ export async function execute(run:SimulationRun){
  }catch(e){
  if(e instanceof Cancel)status='cancelled'
  else if(e instanceof Unsupported)status='unsupported'
- else {logger.error({run:id,error:(e as Error).name},'Automation infrastructure failure');await log('Automation infrastructure failure · check browser, worker and local service availability','error')}
+ else {logger.error({run:id,error:(e as Error).name,stage:(e as Error).message.split('\n')[0].slice(0,90)},'Automation infrastructure failure');await log('Automation infrastructure failure · check browser, worker and local service availability','error')}
  }finally{
  await browser?.close().catch(()=>{})
  await db.simulationRun.update({where:{id},data:{status,finished:new Date(),duration:Date.now()-start}})
